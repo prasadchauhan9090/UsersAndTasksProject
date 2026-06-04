@@ -1,6 +1,7 @@
 package com.spring.demo.serviceImpl;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.spring.demo.entity.Users;
@@ -14,10 +15,13 @@ public class UsersServiceImpl implements UsersService {
 	@Autowired
 	private UsersRepository userRepository;
 	
+	@Autowired
+	private PasswordEncoder passwordEncoder;
 	
 	@Override
 	public UserDto createUser(UserDto userDto) {
 
+		userDto.setPassword(passwordEncoder.encode(userDto.getPassword()));
 		Users user = userDtoToEntity(userDto);
 		Users savedUser=userRepository.save(user);
 		return entityToUSerDto(savedUser);
